@@ -1,0 +1,11 @@
+# Netlify deployment — pure static HTML/CSS/JS, no env vars.
+
+[build]
+  publish = "dist"
+  command = "npm run build"
+
+# SPA-style fallback (only needed if you add client-side routing later).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

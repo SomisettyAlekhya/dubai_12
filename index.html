@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Dubai Mall — Commercial Partnership Deck</title>
+<meta name="description" content="An interactive sales experience for the world's most-visited destination. Retail, luxury, dining, attractions, and global event platform — under one roof." />
+<meta property="og:title" content="The Dubai Mall — Commercial Partnership Deck" />
+<meta property="og:description" content="Lease. Sponsor. Activate. The interactive partnership deck for The Dubai Mall." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- Intro overlay -->
+<div id="intro-overlay" class="intro-overlay">
+  <div class="intro-inner">
+    <div class="intro-eyebrow">The Dubai Mall · 2026</div>
+    <div class="intro-title font-display"><span class="italic gold">Welcome</span></div>
+    <div class="intro-bar"><span></span></div>
+  </div>
+</div>
+
+<!-- Scroll progress bar -->
+<div class="scroll-progress"><div id="scroll-progress-fill"></div></div>
+
+<!-- Spotlight cursor -->
+<div id="spotlight" class="spotlight"></div>
+
+<!-- Top brand bar -->
+<header class="brand-bar">
+  <div class="brand-left">
+    <div class="brand-logo"><span class="font-display gold">D</span></div>
+    <div class="brand-text">
+      <div class="eyebrow">The Dubai Mall</div>
+      <div class="brand-sub">Commercial Partnership Deck · 2026</div>
+    </div>
+  </div>
+  <div class="brand-controls">
+    <div class="live-counter" title="Guests on property right now">
+      <span class="pulse"></span>
+      <span class="eyebrow">On Property Now</span>
+      <span class="font-display gold" id="live-count">0</span>
+    </div>
+    <button class="ctrl-btn" id="audio-toggle" title="Toggle ambient soundtrack" aria-label="Toggle audio">
+      <span id="audio-icon">♪</span>
+    </button>
+    <button class="ctrl-btn" id="theme-toggle" title="Toggle theme" aria-label="Toggle theme">
+      <span id="theme-icon">☾</span>
+    </button>
+    <button class="ctrl-btn" id="settings-toggle" title="Settings" aria-label="Open settings">⚙</button>
+  </div>
+</header>
+
+<!-- Settings panel -->
+<aside id="settings-panel" class="settings-panel" aria-hidden="true">
+  <div class="settings-head">
+    <div class="eyebrow gold">Experience Settings</div>
+    <button class="settings-close" id="settings-close" aria-label="Close">×</button>
+  </div>
+  <div class="settings-group">
+    <div class="settings-label eyebrow">Animation Intensity</div>
+    <div class="settings-options" role="radiogroup" aria-label="Animation intensity">
+      <button class="settings-opt" data-intensity="low" role="radio"><span class="opt-name">Low</span><span class="opt-sub">Calm · minimal motion</span></button>
+      <button class="settings-opt" data-intensity="medium" role="radio"><span class="opt-name">Medium</span><span class="opt-sub">Balanced</span></button>
+      <button class="settings-opt" data-intensity="high" role="radio"><span class="opt-name">High</span><span class="opt-sub">Full cinematic</span></button>
+    </div>
+    <p class="settings-hint">Your choice is saved on this device.</p>
+  </div>
+</aside>
+<div id="settings-backdrop" class="settings-backdrop"></div>
+
+<!-- Cursor trail dots -->
+<div id="cursor-trail" class="cursor-trail" aria-hidden="true"></div>
+
+<!-- Chapter overlay (briefly shown on section change) -->
+<div id="chapter-overlay" class="chapter-overlay" aria-hidden="true">
+  <div class="chapter-index font-display"></div>
+  <div class="chapter-name eyebrow"></div>
+</div>
+
+<!-- Confetti / firework canvas -->
+<canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+<!-- Ambient audio (silent fallback) -->
+<audio id="ambient-audio" loop preload="none">
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_29c5c0ce8b.mp3?filename=ambient-piano-amp-strings-10711.mp3" type="audio/mpeg" />
+</audio>
+
+<!-- Back-to-top FAB -->
+<button id="to-top" class="to-top" aria-label="Back to top">↑</button>
+
+<!-- Right rail nav -->
+<nav class="side-nav" id="side-nav"></nav>
+
+<main id="deck-scroll" class="deck-scroll">
+
+  <!-- 01 OVERTURE -->
+  <section id="intro" class="deck-section grain">
+    <div class="bg-layer">
+      <img src="assets/images/hero-aerial.jpg" alt="The Dubai Mall and Burj Khalifa at dusk" class="bg-img ken-burns" />
+      <div class="bg-overlay-1"></div>
+      <div class="light-rays"></div>
+      <div class="sparkles" id="sparkles"></div>
+      <div class="vignette"></div>
+    </div>
+    <div class="hero-content">
+      <div class="meta-row fade-up">
+        <span class="mono gold">01 / 09</span>
+        <span class="hairline"></span>
+        <span class="eyebrow">Downtown Dubai · UAE</span>
+      </div>
+      <h1 class="font-display hero-title fade-up delay-1">The world<br /><span class="italic gold">comes here.</span></h1>
+      <p class="hero-lede fade-up delay-2">The most-visited place on Earth. 105 million guests a year. A city under one roof — and the most powerful commercial canvas in retail.</p>
+      <div class="hero-cta-row fade-up delay-3">
+        <button class="btn-gold" onclick="document.getElementById('why').scrollIntoView({behavior:'smooth'})">Begin the Tour <span>→</span></button>
+        <span class="hero-sub">Navigate freely · 9 chapters</span>
+      </div>
+    </div>
+    <div class="scroll-hint"><span>Scroll</span><span class="scroll-line"></span></div>
+  </section>
+
+  <!-- World marquee -->
+  <div class="marquee-wrap">
+    <div class="marquee-fade-l"></div>
+    <div class="marquee-fade-r"></div>
+    <div class="marquee-track" id="marquee-track"></div>
+  </div>
+
+  <!-- 02 PROPERTY -->
+  <section id="why" class="deck-section grain section-shell">
+    <div class="bg-layer"><img src="assets/images/fountain.jpg" alt="" class="bg-img ken-burns" /><div class="bg-dark"></div></div>
+    <div class="bg-grad-bottom"></div>
+    <div class="shell-inner">
+      <div class="meta-row fade-up"><span class="mono gold">02 / 09</span><span class="hairline"></span><span class="eyebrow">The Property</span></div>
+      <div class="grid-12 mt-md">
+        <div class="col-7 fade-up delay-1">
+          <h2 class="font-display sec-title">Not a mall.<br /><span class="italic gold">A destination.</span></h2>
+          <p class="sec-lede">12 million square feet. 1,200 retailers. 200 restaurants. Wrapped around the world's tallest building, an Olympic-sized aquarium, an indoor ice rink, a record-breaking fountain, and a year-round calendar that rewrites global culture.</p>
+        </div>
+        <div class="col-5 stat-grid fade-up delay-2">
+          <div class="stat"><div class="stat-val font-display gold" data-count="105" data-suffix="M">0M</div><div class="stat-label">Annual Visitors</div><div class="stat-sub">More than NYC, Times Square, and Vegas combined</div></div>
+          <div class="stat"><div class="stat-val font-display gold" data-count="12" data-suffix="M">0M</div><div class="stat-label">Sq Ft of GLA</div><div class="stat-sub">Equal to 50 football pitches</div></div>
+          <div class="stat"><div class="stat-val font-display gold" data-count="1200">0</div><div class="stat-label">Retail Brands</div><div class="stat-sub">From flagship to first-to-market</div></div>
+          <div class="stat"><div class="stat-val font-display gold" data-count="200" data-suffix="+">0+</div><div class="stat-label">F&amp;B Concepts</div><div class="stat-sub">From street food to Michelin</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 RETAIL -->
+  <section id="retail" class="deck-section grain section-shell">
+    <div class="bg-layer bg-grad-diag"></div>
+    <div class="bg-half-right"><img src="assets/images/luxury-wing.jpg" alt="" class="bg-img ken-burns" /><div class="bg-fade-left"></div></div>
+    <div class="shell-inner">
+      <div class="meta-row fade-up"><span class="mono gold">03 / 09</span><span class="hairline"></span><span class="eyebrow">Retail</span></div>
+      <div class="grid-12 mt-md">
+        <div class="col-7 fade-up delay-1">
+          <h2 class="font-display sec-title">Where global brands<br /><span class="italic gold">launch first.</span></h2>
+          <p class="sec-lede">The Dubai Mall is the world's #1 retail trial ground. Brands debut here because it puts them in front of every nationality on Earth in a single quarter. Pop-up to flagship to global headquarters — every footprint scales.</p>
+          <div class="footprint-grid">
+            <div class="footprint"><div class="eyebrow">Flagship</div><div class="font-display footprint-v">10K–60K sq ft</div></div>
+            <div class="footprint"><div class="eyebrow">Inline</div><div class="font-display footprint-v">800–4K sq ft</div></div>
+            <div class="footprint"><div class="eyebrow">Pop-Up</div><div class="font-display footprint-v">30–90 day cycles</div></div>
+          </div>
+        </div>
+        <div class="col-5 fade-up delay-2">
+          <div class="brand-card">
+            <div class="eyebrow mb-3">Resident Brands</div>
+            <ul class="brand-list font-display">
+              <li>Louis Vuitton</li><li>Hermès</li><li>Cartier</li><li>Chanel</li>
+              <li>Apple</li><li>Dior</li><li>Gucci</li><li>Prada</li>
+              <li>Tiffany &amp; Co.</li><li>Bloomingdale's</li><li>Galeries Lafayette</li><li>Rolex</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 LUXURY -->
+  <section id="luxury" class="deck-section grain section-shell">
+    <div class="bg-layer"><img src="assets/images/luxury-wing.jpg" alt="" class="bg-img ken-burns" /><div class="bg-dark"></div></div>
+    <div class="bg-grad-bottom"></div>
+    <div class="shell-inner">
+      <div class="meta-row fade-up"><span class="mono gold">04 / 09</span><span class="hairline"></span><span class="eyebrow">Fashion Avenue</span></div>
+      <div class="max-3 fade-up delay-1 mt-md">
+        <h2 class="font-display sec-title">An address<br /><span class="italic gold">unlike any other.</span></h2>
+        <p class="sec-lede">Fashion Avenue is the largest concentration of luxury maisons in the Middle East — 200+ flagships across four levels, with private salons, chauffeur access, and a clientele that spends 5× the global average.</p>
+        <div class="stat-row3">
+          <div class="stat"><div class="stat-val font-display gold" data-count="200" data-suffix="+">0+</div><div class="stat-label">Luxury Flagships</div></div>
+          <div class="stat"><div class="stat-val font-display gold">5×</div><div class="stat-label">Avg. Basket Size</div></div>
+          <div class="stat"><div class="stat-val font-display gold" data-count="8.4" data-decimals="1" data-prefix="$" data-suffix="B">$0.0B</div><div class="stat-label">Luxury GMV</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 DINING -->
+  <section id="dining" class="deck-section grain section-shell">
+    <div class="bg-layer"><img src="assets/images/dining.jpg" alt="" class="bg-img ken-burns" /><div class="bg-dark"></div></div>
+    <div class="bg-grad-bottom"></div>
+    <div class="shell-inner">
+      <div class="meta-row fade-up"><span class="mono gold">05 / 09</span><span class="hairline"></span><span class="eyebrow">Dining &amp; Lifestyle</span></div>
+      <div class="grid-2 mt-md">
+        <div class="fade-up delay-1">
+          <h2 class="font-display sec-title">Dining is<br /><span class="italic gold">the new anchor.</span></h2>
+          <p class="sec-lede">200+ restaurants, lounges, and cafés — from celebrity chefs and Michelin holders to global street food. Average dwell time: 4.2 hours. Twice the industry benchmark.</p>
+        </div>
+        <div class="fade-up delay-2 dining-list">
+          <div class="dining-item"><div class="font-display dining-name">Fountain View Promenade</div><div class="dining-note">Front-row to the Dubai Fountain</div></div>
+          <div class="dining-item"><div class="font-display dining-name">Chef's Quarter</div><div class="dining-note">Reserved for Michelin-level concepts</div></div>
+          <div class="dining-item"><div class="font-display dining-name">Souk Al Bahar Bridge</div><div class="dining-note">Open-air lifestyle dining</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 ATTRACTIONS -->
+  <section id="attractions" class="deck-section grain section-shell">
+    <div class="bg-split">
+      <div class="bg-split-half"><img src="assets/images/aquarium.jpg" alt="" class="bg-img ken-burns" /><div class="bg-dark"></div></div>
+      <div class="bg-split-half"><img src="assets/images/attractions.jpg" alt="" class="bg-img ken-burns" /><div class="bg-dark"></div></div>
+    </div>
+    <div class="bg-grad-bottom"></div>
+    <div class="shell-inner">
+      <div class="meta-row fade-up"><span class="mono gold">06 / 09</span><span class="hairline"></span><span class="eyebrow">Attractions</span></div>
+      <div class="max-4 fade-up delay-1 mt-md">
+        <h2 class="font-display sec-title">The mall is the <span class="italic gold">theme park.</span></h2>
+        <p class="sec-lede">The Dubai Aquarium &amp; Underwater Zoo. VR Park. KidZania. An Olympic-sized ice rink. The world's largest candy store. Every visit is an event — and every brand inside benefits from foot traffic no street can deliver.</p>
+        <div class="stat-row4">
+          <div class="stat"><div class="stat-val font-display gold" data-count="10" data-suffix="M">0M</div><div class="stat-label">Liters</div><div class="stat-sub">Dubai Aquarium volume</div></div>
+          <div class="stat"><div class="stat-val font-display gold" data-count="33000">0</div><div class="stat-label">Marine Animals</div></div>
+          <div class="stat"><div class="stat-val font-display gold" data-count="4.2" data-decimals="1" data-suffix=" hrs">0 hrs</div><div class="stat-label">Avg. Visit Time</div></div>
+          <div class="stat"><div class="stat-val font-display gold" data-count="14">0</div><div class="stat-label">Anchor Attractions</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 EVENTS -->
+  <section id="events" class="deck-section grain section-shell">
+    <div class="bg-layer"><img src="assets/images/events.jpg" alt="" class="bg-img ken-burns" /><div class="bg-dark"></div></div>
+    <div class="bg-grad-bottom"></div>
+    <div class="shell-inner">
+      <div class="meta-row fade-up"><span class="mono gold">07 / 09</span><span class="hairline"></span><span class="eyebrow">Events &amp; Activations</span></div>
+      <div class="grid-12 mt-md">
+        <div class="col-7 fade-up delay-1">
+          <h2 class="font-display sec-title">The world's<br /><span class="italic gold">most-watched stage.</span></h2>
+          <p class="sec-lede">Concerts. Couture shows. Brand activations. Celebrity launches. Year-round programming inside a venue that is, by definition, full. Every activation here travels — covered by global press the moment it begins.</p>
+        </div>
+        <div class="col-5 fade-up delay-2">
+          <div class="venue-card">
+            <div class="venue-head"><div class="eyebrow">Available Venues</div></div>
+            <div class="venue-row"><div><div class="font-display venue-name">The Grand Atrium</div><div class="venue-note">Capacity 5,000 · LED ceiling</div></div><span class="gold">→</span></div>
+            <div class="venue-row"><div><div class="font-display venue-name">Fashion Avenue Catwalk</div><div class="venue-note">Couture-grade runway</div></div><span class="gold">→</span></div>
+            <div class="venue-row"><div><div class="font-display venue-name">Fountain Plaza</div><div class="venue-note">Open-air · 25,000 sightlines</div></div><span class="gold">→</span></div>
+            <div class="venue-row"><div><div class="font-display venue-name">Chinatown Stage</div><div class="venue-note">Cultural programming</div></div><span class="gold">→</span></div>
+            <div class="venue-row"><div><div class="font-display venue-name">Expo Hall</div><div class="venue-note">100,000 sq ft column-free</div></div><span class="gold">→</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 MOMENTS -->
+  <section id="moments" class="deck-section grain section-shell">
+    <div class="bg-layer bg-grad-diag"></div>
+    <div class="bg-radial"></div>
+    <div class="shell-inner">
+      <div class="meta-row fade-up"><span class="mono gold">08 / 09</span><span class="hairline"></span><span class="eyebrow">Recent Moments</span></div>
+      <div class="max-3 mt-md fade-up delay-1">
+        <h2 class="font-display sec-title">Headlines made<br /><span class="italic gold">here, last year.</span></h2>
+        <p class="sec-lede">A rolling calendar of moments the world watches in real time — from record-setting NYE pyrotechnics to drone shows that trend on every continent.</p>
+      </div>
+      <div class="media-grid mt-lg fade-up delay-2">
+        <article class="media-card">
+          <div class="media-frame"><video src="assets/videos/nye.mp4" poster="assets/images/event-nye.jpg" autoplay muted loop playsinline preload="metadata"></video><div class="media-grad"></div><div class="media-tag"><span class="pulse"></span><span class="mono gold">Live</span></div></div>
+          <div class="media-body"><div class="media-row"><span class="eyebrow gold-soft">01 Jan 2026</span><span class="media-live">● Live</span></div><h3 class="font-display media-title">New Year's Eve at Burj Khalifa</h3><p class="media-cap">Watched by 2.5 billion globally. The world's largest fireworks-and-laser spectacle wraps The Dubai Mall.</p></div>
+        </article>
+        <article class="media-card">
+          <div class="media-frame"><video src="assets/videos/drones.mp4" poster="assets/images/event-drones.jpg" autoplay muted loop playsinline preload="metadata"></video><div class="media-grad"></div><div class="media-tag"><span class="pulse"></span><span class="mono gold">Premiere</span></div></div>
+          <div class="media-body"><div class="media-row"><span class="eyebrow gold-soft">National Day 2025</span><span class="media-live">● Live</span></div><h3 class="font-display media-title">The Drone Symphony</h3><p class="media-cap">Five thousand synchronised drones over Downtown — a one-night-only choreography commissioned by The Dubai Mall.</p></div>
+        </article>
+        <article class="media-card">
+          <div class="media-frame"><video src="assets/videos/fashion.mp4" poster="assets/images/event-fashion.jpg" autoplay muted loop playsinline preload="metadata"></video><div class="media-grad"></div><div class="media-tag"><span class="pulse"></span><span class="mono gold">Runway</span></div></div>
+          <div class="media-body"><div class="media-row"><span class="eyebrow gold-soft">Vogue Fashion Week</span><span class="media-live">● Live</span></div><h3 class="font-display media-title">Fashion Avenue Catwalk</h3><p class="media-cap">Maisons stage couture-grade runways inside the world's largest luxury wing — first looks broadcast worldwide.</p></div>
+        </article>
+        <article class="media-card">
+          <div class="media-frame"><video src="assets/videos/fountain.mp4" poster="assets/images/fountain.jpg" autoplay muted loop playsinline preload="metadata"></video><div class="media-grad"></div><div class="media-tag"><span class="pulse"></span><span class="mono gold">Daily</span></div></div>
+          <div class="media-body"><div class="media-row"><span class="eyebrow gold-soft">Every 30 minutes</span><span class="media-live">● Live</span></div><h3 class="font-display media-title">The Dubai Fountain Show</h3><p class="media-cap">Performing nightly to a million viewers a week — sound, water, and light choreographed on a 30-acre lake.</p></div>
+        </article>
+        <article class="media-card">
+          <div class="media-frame"><video src="assets/videos/aquarium.mp4" poster="assets/images/aquarium.jpg" autoplay muted loop playsinline preload="metadata"></video><div class="media-grad"></div><div class="media-tag"><span class="pulse"></span><span class="mono gold">Live</span></div></div>
+          <div class="media-body"><div class="media-row"><span class="eyebrow gold-soft">Open daily</span><span class="media-live">● Live</span></div><h3 class="font-display media-title">The Aquarium Tunnel Walk</h3><p class="media-cap">The world's largest suspended aquarium panel and a 48-metre acrylic tunnel beneath 10 million litres.</p></div>
+        </article>
+        <article class="media-card">
+          <div class="media-frame"><video src="assets/videos/launch.mp4" poster="assets/images/events.jpg" autoplay muted loop playsinline preload="metadata"></video><div class="media-grad"></div><div class="media-tag"><span class="pulse"></span><span class="mono gold">Activation</span></div></div>
+          <div class="media-body"><div class="media-row"><span class="eyebrow gold-soft">Brand launches</span><span class="media-live">● Live</span></div><h3 class="font-display media-title">Global Product Debuts</h3><p class="media-cap">From smartphone reveals to supercar unveilings — every launch staged here travels in 24 hours.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 PARTNER -->
+  <section id="partner" class="deck-section grain">
+    <div class="bg-layer"><img src="assets/images/hero-aerial.jpg" alt="" class="bg-img" style="opacity:.3" /><div class="bg-dark"></div></div>
+    <div class="partner-inner">
+      <div class="meta-row fade-up"><span class="mono gold">09 / 09</span><span class="hairline"></span><span class="eyebrow">Partner With Us</span></div>
+      <h2 class="font-display partner-title fade-up delay-1">Take your place at <span class="italic gold">the center of everything.</span></h2>
+      <div class="partner-grid fade-up delay-2">
+        <div class="partner-card"><div class="font-display partner-h gold">Lease</div><div class="gold-rule"></div><p>Flagship, inline, or pop-up. Curated category fit, dedicated leasing leads, and white-glove fit-out support.</p><a href="mailto:partnerships@thedubaimall.example" class="partner-cta">Inquire about Leasing <span>→</span></a></div>
+        <div class="partner-card"><div class="font-display partner-h gold">Sponsor</div><div class="gold-rule"></div><p>Title, category, and venue sponsorships. Always-on placement across our 105M-visitor platform.</p><a href="mailto:partnerships@thedubaimall.example" class="partner-cta">Explore Sponsorship <span>→</span></a></div>
+        <div class="partner-card"><div class="font-display partner-h gold">Activate</div><div class="gold-rule"></div><p>Book a venue. Launch a product. Stage a moment. Production, media, and press coverage included.</p><a href="mailto:partnerships@thedubaimall.example" class="partner-cta">Book a Venue <span>→</span></a></div>
+      </div>
+      <div class="partner-foot fade-up delay-3">
+        <div>
+          <div class="eyebrow">Commercial Office</div>
+          <div class="font-display partner-mail">partnerships@thedubaimall.example</div>
+          <div class="partner-loc">Downtown Dubai · United Arab Emirates</div>
+        </div>
+        <div class="partner-copy">© 2026 The Dubai Mall · Confidential Partnership Deck</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
